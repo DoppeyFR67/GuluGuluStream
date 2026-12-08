@@ -1,0 +1,11 @@
+# Build output
+dist/
+*.exe
+windows/*.pdb
+
+# Local files
+.DS_Store
+__pycache__/
+*.pyc
+*.wav
+receiver.ini

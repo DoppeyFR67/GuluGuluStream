@@ -1,0 +1,1 @@
+BlackHole 0.7.1, commit 6008d295ff00c8b57412a23564619963f4ecbeac, https://github.com/ExistentialAudio/BlackHole (GPL-3.0). Unmodified; configured at build time by ../build-driver.sh.
