@@ -1,4 +1,4 @@
-# AudioStream
+# GuluGuluStream
 
 Play your Mac's sound on your Windows PC's speakers over your home network, with about 50 to 70 ms of delay on a wired network. The PC's microphone also shows up on the Mac as **PC Microphone**.
 
@@ -43,7 +43,7 @@ If the Mac gets no sound, open Windows **Settings > Privacy & security > Microph
 - Sound drops out over Wi-Fi? On the PC, choose **Delay > High**, or plug the Mac into the router.
 - To start with Windows, turn on **Start with Windows** in the tray menu.
 - The Mac's volume keys also set the PC's volume. Turn off **Sync volume with Mac** on the PC to stop that.
-- Only your paired Mac and PC can talk to each other. The audio is signed, not encrypted, so only use AudioStream on a network you trust.
+- Only your paired Mac and PC can talk to each other. The audio is signed, not encrypted, so only use GuluGuluStream on a network you trust.
 
 All menus, options and the protocol are in [docs/details.md](docs/details.md).
 

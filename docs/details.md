@@ -1,4 +1,4 @@
-# AudioStream details
+# GuluGuluStream details
 
 The menus, command-line options, Wi-Fi behavior, security, protocol and test tools. Setup is in the [README](../README.md).
 
