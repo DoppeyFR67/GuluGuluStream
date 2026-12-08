@@ -1,5 +1,3 @@
-# GuluGuluStream
-
 ![GuluGuluStream](docs/banner.webp)
 
 Play your Mac's sound on your Windows PC's speakers over your home network, with about 50 to 70 ms of delay on a wired network. The PC's microphone also shows up on the Mac as **PC Microphone**.
@@ -52,3 +50,7 @@ All menus, options and the protocol are in [docs/details.md](docs/details.md).
 ## License
 
 GPL-3.0, see [LICENSE](LICENSE). The PC Microphone driver is built from [BlackHole](https://github.com/ExistentialAudio/BlackHole) by Existential Audio (GPL-3.0). Its source is in `mac/driver/BlackHole`.
+
+## Star history
+
+[![Star history chart](https://api.star-history.com/svg?repos=DoppeyFR67/GuluGuluStream&type=Date)](https://star-history.com/#DoppeyFR67/GuluGuluStream&Date)
