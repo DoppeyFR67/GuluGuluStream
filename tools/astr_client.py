@@ -1,6 +1,6 @@
-"""Tiny AudioStream receiver-side client for the test tools (protocol v2, with pairing).
+"""Tiny GuluGuluStream receiver-side client for the test tools (protocol v2, with pairing).
 
-Pairing code: taken from the AUDIOSTREAM_CODE environment variable; when that isn't set and the tool runs
+Pairing code: taken from the GULUGULUSTREAM_CODE environment variable; when that isn't set and the tool runs
 on the Mac that is sending, it is read from the Mac app's settings. The code is never printed.
 """
 import hashlib
@@ -43,16 +43,16 @@ def normalize(code):
 
 
 def pairing_code():
-    code = os.environ.get("AUDIOSTREAM_CODE")
+    code = os.environ.get("GULUGULUSTREAM_CODE")
     if not code:
         try:
-            code = subprocess.run(["defaults", "read", "com.audiostream.sender", "pairingCode"],
+            code = subprocess.run(["defaults", "read", "com.gulugulustream.sender", "pairingCode"],
                                   capture_output=True, text=True, check=True).stdout.strip()
         except (OSError, subprocess.CalledProcessError):
             code = ""
     n = normalize(code)
     if n is None:
-        raise SystemExit("no pairing code: set AUDIOSTREAM_CODE (the code from the Mac menu, Pair a PC...)")
+        raise SystemExit("no pairing code: set GULUGULUSTREAM_CODE (the code from the Mac menu, Pair a PC...)")
     return n
 
 

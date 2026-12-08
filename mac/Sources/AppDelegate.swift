@@ -21,7 +21,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var refreshTimer: Timer?
     private var silentSeconds = 0
     /// Capture is started/stopped on this queue: creating the tap can block while macOS shows its permission prompt.
-    private let controlQueue = DispatchQueue(label: "audiostream.control")
+    private let controlQueue = DispatchQueue(label: "gulugulustream.control")
     /// Main-thread mirror of `capture.isRunning`.
     private var captureRunning = false
 
@@ -105,7 +105,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // Once a second: refresh the icon and log a short status line while streaming.
         refreshTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.tick() }
         updateIcon()
-        Log.info("AudioStream started (macOS \(ProcessInfo.processInfo.operatingSystemVersionString)) from \(Bundle.main.bundlePath)")
+        Log.info("GuluGuluStream started (macOS \(ProcessInfo.processInfo.operatingSystemVersionString)) from \(Bundle.main.bundlePath)")
         enableLoginItemOnFirstRun()
     }
 
@@ -274,8 +274,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
-        let title = NSMenuItem(title: "AudioStream", action: nil, keyEquivalent: "")
-        title.attributedTitle = NSAttributedString(string: "AudioStream",
+        let title = NSMenuItem(title: "GuluGuluStream", action: nil, keyEquivalent: "")
+        title.attributedTitle = NSAttributedString(string: "GuluGuluStream",
                                                    attributes: [.font: NSFont.boldSystemFont(ofSize: 13)])
         menu.addItem(title)
         menu.addItem(disabled(statusLine()))
@@ -291,7 +291,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let level = peak < 0.0001 ? "silent" : String(format: "%.0f dB", 20 * log10(peak))
             menu.addItem(disabled("Signal: \(level)  ·  volume (synced with PC): \(volumeSync.description)"))
             if silentSeconds >= 5 {
-                menu.addItem(disabled("No sound? Allow AudioStream under System Audio Recording."))
+                menu.addItem(disabled("No sound? Allow GuluGuluStream under System Audio Recording."))
             }
         }
 
@@ -328,7 +328,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let log = NSMenuItem(title: "Show Log", action: #selector(showLog), keyEquivalent: "")
         log.target = self
         menu.addItem(log)
-        let quit = NSMenuItem(title: "Quit AudioStream", action: #selector(quit), keyEquivalent: "q")
+        let quit = NSMenuItem(title: "Quit GuluGuluStream", action: #selector(quit), keyEquivalent: "q")
         quit.target = self
         menu.addItem(quit)
     }
@@ -414,7 +414,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } catch {
             let alert = NSAlert()
             alert.messageText = "Couldn't change Open at Login"
-            alert.informativeText = "\(error.localizedDescription)\n\nMove AudioStream to the Applications folder and try again, or add it under System Settings → General → Login Items."
+            alert.informativeText = "\(error.localizedDescription)\n\nMove GuluGuluStream to the Applications folder and try again, or add it under System Settings → General → Login Items."
             NSApp.activate(ignoringOtherApps: true)
             alert.runModal()
         }
@@ -434,7 +434,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let code = Pairing.format(pairingCode)
         let alert = NSAlert()
         alert.messageText = "Pair a PC"
-        alert.informativeText = "On the PC, click the AudioStream icon in the notification area, choose Pair with Mac…, "
+        alert.informativeText = "On the PC, click the GuluGuluStream icon in the notification area, choose Pair with Mac…, "
             + "and type this code. You only need to do this once per PC. Keep the code to yourself: "
             + "anyone with it could listen to your Mac's audio and your PC's microphone on your network."
         let field = NSTextField(labelWithString: code)

@@ -1,5 +1,5 @@
 // Records from "PC Microphone" for a few seconds, the way a call app would, and prints the
-// level once a second. Opening the device is what makes AudioStream ask the PC for its mic.
+// level once a second. Opening the device is what makes GuluGuluStream ask the PC for its mic.
 // Build: swiftc -O tools/miccheck.swift -o /tmp/miccheck      Usage: /tmp/miccheck [seconds]
 import CoreAudio
 import Foundation

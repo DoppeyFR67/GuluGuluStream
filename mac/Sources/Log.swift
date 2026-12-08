@@ -1,21 +1,21 @@
 import Foundation
 
-/// Small file logger: ~/Library/Logs/AudioStream.log.
+/// Small file logger: ~/Library/Logs/GuluGuluStream.log.
 ///
-/// Disk use is capped: when the log passes 512 KB it becomes AudioStream.old.log (replacing the
+/// Disk use is capped: when the log passes 512 KB it becomes GuluGuluStream.old.log (replacing the
 /// previous one), so the two files together never take more than about 1 MB, however long the app runs.
 /// A message repeated back to back is written once, followed by a "(repeated N times)" line.
 enum Log {
     static let maxBytes: UInt64 = 512 * 1024
 
-    private static let queue = DispatchQueue(label: "audiostream.log")
+    private static let queue = DispatchQueue(label: "gulugulustream.log")
     private static let directory: URL = {
         let dir = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }()
-    static let url = directory.appendingPathComponent("AudioStream.log")
-    private static let oldURL = directory.appendingPathComponent("AudioStream.old.log")
+    static let url = directory.appendingPathComponent("GuluGuluStream.log")
+    private static let oldURL = directory.appendingPathComponent("GuluGuluStream.old.log")
     private static let toTerminal = isatty(STDERR_FILENO) != 0
     private static let formatter: DateFormatter = {
         let f = DateFormatter()

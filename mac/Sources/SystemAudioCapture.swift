@@ -32,7 +32,7 @@ final class SystemAudioCapture {
     private var tapID = AudioObjectID(kAudioObjectUnknown)
     private var aggregateID = AudioObjectID(kAudioObjectUnknown)
     private var procID: AudioDeviceIOProcID?
-    private let ioQueue = DispatchQueue(label: "audiostream.capture", qos: .userInteractive)
+    private let ioQueue = DispatchQueue(label: "gulugulustream.capture", qos: .userInteractive)
 
     private(set) var format = AudioStreamBasicDescription()
     var isRunning: Bool { procID != nil }
@@ -55,7 +55,7 @@ final class SystemAudioCapture {
         if let me = try? Self.processObject(for: getpid()) { exclude.append(me) }
         let description = CATapDescription(stereoGlobalTapButExcludeProcesses: exclude)
         description.uuid = UUID()
-        description.name = "AudioStream System Tap"
+        description.name = "GuluGuluStream System Tap"
         description.isPrivate = true
         description.muteBehavior = muteLocal ? .mutedWhenTapped : .unmuted
 
@@ -74,8 +74,8 @@ final class SystemAudioCapture {
         // 2. Private aggregate device: default output (for the clock) + our tap as input.
         let outputUID = try Self.deviceUID(Self.defaultOutputDevice())
         let aggregate: [String: Any] = [
-            kAudioAggregateDeviceNameKey: "AudioStream Capture",
-            kAudioAggregateDeviceUIDKey: "audiostream.capture." + UUID().uuidString,
+            kAudioAggregateDeviceNameKey: "GuluGuluStream Capture",
+            kAudioAggregateDeviceUIDKey: "gulugulustream.capture." + UUID().uuidString,
             kAudioAggregateDeviceMainSubDeviceKey: outputUID,
             kAudioAggregateDeviceIsPrivateKey: true,
             kAudioAggregateDeviceIsStackedKey: false,

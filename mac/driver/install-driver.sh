@@ -12,7 +12,7 @@ if [ "${1:-}" = "--uninstall" ]; then
   osascript - "$DEST" <<'APPLESCRIPT'
 on run argv
   set dest to item 1 of argv
-  do shell script "rm -rf " & quoted form of dest & " && (launchctl kickstart -k system/com.apple.audio.coreaudiod || killall coreaudiod)" with administrator privileges with prompt "AudioStream wants to remove the PC Microphone audio driver."
+  do shell script "rm -rf " & quoted form of dest & " && (launchctl kickstart -k system/com.apple.audio.coreaudiod || killall coreaudiod)" with administrator privileges with prompt "GuluGuluStream wants to remove the PC Microphone audio driver."
 end run
 APPLESCRIPT
   echo "Removed $DEST"
@@ -24,7 +24,7 @@ osascript - "$SRC" "$DEST" <<'APPLESCRIPT'
 on run argv
   set src to item 1 of argv
   set dest to item 2 of argv
-  do shell script "mkdir -p /Library/Audio/Plug-Ins/HAL && rm -rf " & quoted form of dest & " && cp -R " & quoted form of src & " " & quoted form of dest & " && chown -R root:wheel " & quoted form of dest & " && (launchctl kickstart -k system/com.apple.audio.coreaudiod || killall coreaudiod)" with administrator privileges with prompt "AudioStream wants to install the PC Microphone audio driver."
+  do shell script "mkdir -p /Library/Audio/Plug-Ins/HAL && rm -rf " & quoted form of dest & " && cp -R " & quoted form of src & " " & quoted form of dest & " && chown -R root:wheel " & quoted form of dest & " && (launchctl kickstart -k system/com.apple.audio.coreaudiod || killall coreaudiod)" with administrator privileges with prompt "GuluGuluStream wants to install the PC Microphone audio driver."
 end run
 APPLESCRIPT
 echo "Installed $DEST"

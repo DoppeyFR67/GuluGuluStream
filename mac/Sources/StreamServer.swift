@@ -85,7 +85,7 @@ final class StreamServer {
     private var fd: Int32 = -1
     private var readSource: DispatchSourceRead?
     private var pruneTimer: DispatchSourceTimer?
-    private let queue = DispatchQueue(label: "audiostream.net", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "gulugulustream.net", qos: .userInitiated)
     private var clients: [String: Client] = [:]          // network-queue only, includes not-yet-verified ones
     private var pairingKey: SymmetricKey?                 // network-queue only
     private var unpairedNoticed: [String: TimeInterval] = [:]

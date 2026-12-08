@@ -1,5 +1,5 @@
-// AudioStream Receiver for Windows.
-// Plays the audio streamed by the AudioStream Mac app on this PC's speakers (the Windows default or
+// GuluGuluStream Receiver for Windows.
+// Plays the audio streamed by the GuluGuluStream Mac app on this PC's speakers (the Windows default or
 // one picked in the tray menu), keeps this PC's volume in step with the Mac's volume slider, and
 // sends this PC's microphone to the Mac (it shows up there as "PC Microphone") while a Mac app uses it.
 //
@@ -16,8 +16,8 @@
 //   --list-devices     print the speakers and microphones Windows has, then exit
 //   --set-output <part of a name | default>   choose the speakers, then exit
 //   --set-mic <part of a name | default>      choose the microphone sent to the Mac, then exit
-//   --pair <code>      save the pairing code shown on the Mac (AudioStream menu > Pair a PC…), then exit
-//   --install-startup  create the "AudioStream Receiver" Task Scheduler logon task (start at login), then exit
+//   --pair <code>      save the pairing code shown on the Mac (GuluGuluStream menu > Pair a PC…), then exit
+//   --install-startup  create the "GuluGuluStream Receiver" Task Scheduler logon task (start at login), then exit
 //   --uninstall-startup  remove that task, then exit
 
 using System;
@@ -37,13 +37,13 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("AudioStream Receiver")]
+[assembly: AssemblyTitle("GuluGuluStream Receiver")]
 [assembly: AssemblyDescription("Plays your Mac's audio on this PC")]
-[assembly: AssemblyProduct("AudioStream")]
+[assembly: AssemblyProduct("GuluGuluStream")]
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
 
-namespace AudioStream
+namespace GuluGuluStream
 {
     // ------------------------------------------------------------------------------------
     // Program entry
@@ -89,7 +89,7 @@ namespace AudioStream
             if (host != null) settings.Host = host;
             if (latency > 0) settings.LatencyMs = latency;
 
-            Log.Info("AudioStream Receiver " + Assembly.GetExecutingAssembly().GetName().Version + " on " + Environment.MachineName);
+            Log.Info("GuluGuluStream Receiver " + Assembly.GetExecutingAssembly().GetName().Version + " on " + Environment.MachineName);
 
             if (startup != null)
             {
@@ -115,12 +115,12 @@ namespace AudioStream
             if (runFor > 0) return RunHeadless(settings, runFor);
 
             bool createdNew;
-            using (Mutex mutex = new Mutex(true, "Local\\AudioStreamReceiver", out createdNew))
+            using (Mutex mutex = new Mutex(true, "Local\\GuluGuluStreamReceiver", out createdNew))
             {
                 if (!createdNew)
                 {
-                    MessageBox.Show("AudioStream Receiver is already running. Look for its icon in the notification area.",
-                        "AudioStream", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("GuluGuluStream Receiver is already running. Look for its icon in the notification area.",
+                        "GuluGuluStream", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return 0;
                 }
                 Application.EnableVisualStyles();
@@ -207,7 +207,7 @@ namespace AudioStream
     }
 
     // ------------------------------------------------------------------------------------
-    // Settings (%APPDATA%\AudioStream\receiver.ini) and log (%APPDATA%\AudioStream\receiver.log)
+    // Settings (%APPDATA%\GuluGuluStream\receiver.ini) and log (%APPDATA%\GuluGuluStream\receiver.log)
     // ------------------------------------------------------------------------------------
     class Settings
     {
@@ -224,7 +224,7 @@ namespace AudioStream
         {
             get
             {
-                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AudioStream");
+                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GuluGuluStream");
                 Directory.CreateDirectory(dir);
                 return dir;
             }
@@ -492,7 +492,7 @@ namespace AudioStream
             running = true;
             thread = new Thread(Run);
             thread.IsBackground = true;
-            thread.Name = "AudioStream network";
+            thread.Name = "GuluGuluStream network";
             thread.Priority = ThreadPriority.AboveNormal;
             thread.Start();
             Log.Info("network: local port " + ((IPEndPoint)socket.LocalEndPoint).Port +
@@ -1280,7 +1280,7 @@ namespace AudioStream
             stopping = false;
             thread = new Thread(Run);
             thread.IsBackground = true;
-            thread.Name = "AudioStream output";
+            thread.Name = "GuluGuluStream output";
             thread.Priority = ThreadPriority.Highest;
             thread.SetApartmentState(ApartmentState.MTA);
             thread.Start();
@@ -1522,7 +1522,7 @@ namespace AudioStream
             stopping = false;
             thread = new Thread(Run);
             thread.IsBackground = true;
-            thread.Name = "AudioStream microphone";
+            thread.Name = "GuluGuluStream microphone";
             thread.Priority = ThreadPriority.Highest;
             thread.SetApartmentState(ApartmentState.MTA);
             thread.Start();
@@ -1847,7 +1847,7 @@ namespace AudioStream
     // ------------------------------------------------------------------------------------
     static class StartupTask
     {
-        public const string Name = "AudioStream Receiver";
+        public const string Name = "GuluGuluStream Receiver";
 
         public static bool IsEnabled()
         {
@@ -1864,7 +1864,7 @@ namespace AudioStream
             string xml =
                 "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n" +
                 "<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n" +
-                "  <RegistrationInfo><Description>Plays your Mac's audio on this PC (AudioStream).</Description></RegistrationInfo>\r\n" +
+                "  <RegistrationInfo><Description>Plays your Mac's audio on this PC (GuluGuluStream).</Description></RegistrationInfo>\r\n" +
                 "  <Triggers><LogonTrigger><Enabled>true</Enabled><UserId>" + Escape(user) + "</UserId><Delay>PT5S</Delay></LogonTrigger></Triggers>\r\n" +
                 "  <Principals><Principal id=\"Author\"><UserId>" + Escape(user) + "</UserId><LogonType>InteractiveToken</LogonType><RunLevel>LeastPrivilege</RunLevel></Principal></Principals>\r\n" +
                 "  <Settings>\r\n" +
@@ -1884,7 +1884,7 @@ namespace AudioStream
                 "  </Settings>\r\n" +
                 "  <Actions Context=\"Author\"><Exec><Command>" + Escape(exe) + "</Command><WorkingDirectory>" + Escape(dir) + "</WorkingDirectory></Exec></Actions>\r\n" +
                 "</Task>\r\n";
-            string file = Path.Combine(Path.GetTempPath(), "AudioStreamReceiver-task.xml");
+            string file = Path.Combine(Path.GetTempPath(), "GuluGuluStreamReceiver-task.xml");
             try
             {
                 File.WriteAllText(file, xml, Encoding.Unicode);
@@ -1985,7 +1985,7 @@ namespace AudioStream
             iconPaused = MakeIcon(Color.FromArgb(241, 196, 15), false);
             iconMuted = MakeIcon(Color.FromArgb(231, 76, 60), false);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("AudioStream Receiver");
+            ToolStripMenuItem title = new ToolStripMenuItem("GuluGuluStream Receiver");
             title.Font = new Font(title.Font, FontStyle.Bold);
             title.Enabled = false;
             statusItem = new ToolStripMenuItem("Starting\u2026") { Enabled = false };
@@ -2048,7 +2048,7 @@ namespace AudioStream
 
             tray.ContextMenuStrip = menu;
             tray.Icon = iconIdle;
-            tray.Text = "AudioStream: starting";
+            tray.Text = "GuluGuluStream: starting";
             tray.Visible = true;
             tray.MouseClick += delegate (object s, MouseEventArgs e)
             {
@@ -2266,7 +2266,7 @@ namespace AudioStream
             statusItem.Text = state;
             detailItem.Text = receiver.Connected
                 ? string.Format("{0}  \u00B7  delay {1:0} ms  \u00B7  lost {2}  \u00B7  dropouts {3}", receiver.SenderAddress, buffer.FillMs, buffer.Lost, buffer.Underruns)
-                : !receiver.Paired ? "The code is on the Mac: AudioStream menu \u203A Pair a PC\u2026"
+                : !receiver.Paired ? "The code is on the Mac: GuluGuluStream menu \u203A Pair a PC\u2026"
                 : "Both computers must be on the same network";
             deviceItem.Text = output.Active ? "Speakers: " + output.DeviceName + "  \u00B7  volume " + Status.VolumeText(output)
                 : "Speakers: unavailable" + (output.LastError != null ? " (" + output.LastError + ")" : "");
@@ -2277,14 +2277,14 @@ namespace AudioStream
             hostItem.Text = settings.Host == null ? "Mac address: automatic\u2026" : "Mac address: " + settings.Host + "\u2026";
 
             if (tray.Icon != icon) tray.Icon = icon;
-            string tip = "AudioStream: " + state;
+            string tip = "GuluGuluStream: " + state;
             tray.Text = tip.Length > 63 ? tip.Substring(0, 62) + "\u2026" : tip;
 
             if (state != lastState)
             {
                 Log.Info("status: " + state);
                 if (state.StartsWith("Playing") && !lastState.StartsWith("Playing") && tick > 1)
-                    tray.ShowBalloonTip(2000, "AudioStream", state + " on " + output.DeviceName, ToolTipIcon.None);
+                    tray.ShowBalloonTip(2000, "GuluGuluStream", state + " on " + output.DeviceName, ToolTipIcon.None);
                 lastState = state;
             }
             if (tick % 1800 == 0 && receiver.Connected) Log.Info(Status.Describe(receiver, buffer, output, mic)); // every 30 min
@@ -2312,12 +2312,12 @@ namespace AudioStream
         void AskForPairingCode()
         {
             string value = Prompt("Pair with Mac",
-                "Type the code shown on your Mac (AudioStream menu \u203A Pair a PC\u2026).", "");
+                "Type the code shown on your Mac (GuluGuluStream menu \u203A Pair a PC\u2026).", "");
             if (value == null) return;
             string code = Pairing.Normalize(value);
             if (code == null)
             {
-                MessageBox.Show("That isn't a valid code. It has 16 letters and digits, like ABCD-EFGH-JKMN-PQRS.", "AudioStream");
+                MessageBox.Show("That isn't a valid code. It has 16 letters and digits, like ABCD-EFGH-JKMN-PQRS.", "GuluGuluStream");
                 return;
             }
             settings.PairingCode = code;
@@ -2332,7 +2332,7 @@ namespace AudioStream
         void AskForHost()
         {
             string current = settings.Host ?? "";
-            string value = Prompt("AudioStream",
+            string value = Prompt("GuluGuluStream",
                 "Your Mac's IP address (shown in the Mac's Network settings).\nLeave empty to find it automatically.", current);
             if (value == null) return;
             value = value.Trim();
@@ -2347,7 +2347,7 @@ namespace AudioStream
         void ToggleStartup()
         {
             string error = StartupTask.IsEnabled() ? StartupTask.Disable() : StartupTask.Enable();
-            if (error != null) MessageBox.Show("Couldn't change \"Start with Windows\":\n" + error, "AudioStream");
+            if (error != null) MessageBox.Show("Couldn't change \"Start with Windows\":\n" + error, "GuluGuluStream");
             startupItem.Checked = StartupTask.IsEnabled();
         }
 

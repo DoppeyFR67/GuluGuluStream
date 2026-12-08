@@ -3,7 +3,7 @@
 for the mic (flag 0x02), sends a 440 Hz tone as mic packets (48 kHz mono). Plays nothing itself, but an
 app recording "PC Microphone" on the Mac will hear the tone.
 Usage: python3 tools/fake_pc_mic.py [host] [seconds]
-Pairing code: AUDIOSTREAM_CODE, or (on the sending Mac) read from the app's settings. See astr_client.py.
+Pairing code: GULUGULUSTREAM_CODE, or (on the sending Mac) read from the app's settings. See astr_client.py.
 """
 import math
 import struct

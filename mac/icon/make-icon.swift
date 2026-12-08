@@ -1,4 +1,4 @@
-// Draws the AudioStream app icon and writes mac/AppIcon.icns (plus a 1024 px preview PNG).
+// Draws the GuluGuluStream app icon and writes mac/AppIcon.icns (plus a 1024 px preview PNG).
 // Run from the mac folder:  swift icon/make-icon.swift
 import CoreGraphics
 import Foundation

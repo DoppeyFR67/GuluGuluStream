@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Minimal AudioStream receiver for testing the Mac sender without Windows.
+"""Minimal GuluGuluStream receiver for testing the Mac sender without Windows.
 
 Pairs with the sender, records for a few seconds and prints packet / level stats. Nothing is played.
 Usage: python3 tools/test_receiver.py [host] [seconds] [out.wav]
-Pairing code: AUDIOSTREAM_CODE, or (on the sending Mac) read from the app's settings. See astr_client.py.
+Pairing code: GULUGULUSTREAM_CODE, or (on the sending Mac) read from the app's settings. See astr_client.py.
 """
 import struct
 import sys

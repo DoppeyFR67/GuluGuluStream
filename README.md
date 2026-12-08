@@ -13,13 +13,13 @@ Play your Mac's sound on your Windows PC's speakers over your home network, with
 On the Mac:
 
 1. Run `mac/build.sh`.
-2. Copy `dist/AudioStream.app` to Applications and open it. A speaker icon appears in the menu bar.
+2. Copy `dist/GuluGuluStream.app` to Applications and open it. A speaker icon appears in the menu bar.
 3. Allow **System Audio Recording** and **Local Network** when macOS asks.
 
 On the PC:
 
 1. Run `windows\build.bat`.
-2. Run `windows\AudioStreamReceiver.exe`. A speaker icon appears in the tray.
+2. Run `windows\GuluGuluStreamReceiver.exe`. A speaker icon appears in the tray.
 
 Pair them once:
 

@@ -16,7 +16,7 @@ The menus, command-line options, Wi-Fi behavior, security, protocol and test too
 | Open at Login | On by default. Also listed under System Settings → General → Login Items. |
 | Pair a PC… | Shows the pairing code; copy it or make a new one. |
 | Audio Recording Permission… | Opens the System Settings page for the audio permission. |
-| Show Log | Opens `~/Library/Logs/AudioStream.log`. |
+| Show Log | Opens `~/Library/Logs/GuluGuluStream.log`. |
 
 To use the PC's microphone, pick **PC Microphone** as the input in any app (or in System Settings → Sound → Input). The PC only sends its mic while some app on the Mac is actually recording from it.
 
@@ -31,8 +31,8 @@ To use the PC's microphone, pick **PC Microphone** as the input in any app (or i
 | Delay | How much audio is buffered: *Lowest* or *Low* for wired networks, *High* if the sound drops out over Wi-Fi. |
 | Mac address | Type the Mac's IP address if discovery doesn't find it, e.g. when the computers are on different subnets. |
 | Pair with Mac… | Type the code from the Mac. |
-| Start with Windows | Creates one Task Scheduler logon task, "AudioStream Receiver", that runs as you without admin rights. Same as `--install-startup` / `--uninstall-startup`. |
-| Open log | Opens `%APPDATA%\AudioStream\receiver.log`. |
+| Start with Windows | Creates one Task Scheduler logon task, "GuluGuluStream Receiver", that runs as you without admin rights. Same as `--install-startup` / `--uninstall-startup`. |
+| Open log | Opens `%APPDATA%\GuluGuluStream\receiver.log`. |
 
 The first time a Mac app uses the PC's microphone, Windows must allow desktop apps to use the microphone: **Settings → Privacy & security → Microphone → Let desktop apps access your microphone**.
 
@@ -70,18 +70,18 @@ The pairing code is 80 random bits. Both computers turn it into a key, and every
 - can't change the volume or the PC's speakers,
 - can't send fake audio or microphone sound to either computer.
 
-What pairing does **not** do: the audio itself is signed, not encrypted. Someone who can already see the traffic between the two computers (for example on an open Wi-Fi network) could listen to it. On a home network with a cable or WPA2/WPA3 Wi-Fi that isn't a practical concern, but don't use AudioStream across networks you don't trust.
+What pairing does **not** do: the audio itself is signed, not encrypted. Someone who can already see the traffic between the two computers (for example on an open Wi-Fi network) could listen to it. On a home network with a cable or WPA2/WPA3 Wi-Fi that isn't a practical concern, but don't use GuluGuluStream across networks you don't trust.
 
-Keep the code to yourself, and make a new one (**Pair a PC… → New Code…**) if you think someone else has it. The code is stored in the Mac's preferences (`com.audiostream.sender`) and in `%APPDATA%\AudioStream\receiver.ini` on the PC, and is never written to a log.
+Keep the code to yourself, and make a new one (**Pair a PC… → New Code…**) if you think someone else has it. The code is stored in the Mac's preferences (`com.gulugulustream.sender`) and in `%APPDATA%\GuluGuluStream\receiver.ini` on the PC, and is never written to a log.
 
 ## Disk use
 
 Neither app keeps files that grow over time:
 
-- **Logs** rotate at 512 KB. The previous log is kept as `*.old.log`, so each computer holds at most about 1 MB of AudioStream logs. A message identical to one written in the last minute is counted instead of written again.
-  - Mac: `~/Library/Logs/AudioStream.log` and `AudioStream.old.log`
-  - Windows: `%APPDATA%\AudioStream\receiver.log` and `receiver.old.log`
-- **Settings** are a few bytes: Mac preferences under `com.audiostream.sender`, and `%APPDATA%\AudioStream\receiver.ini` on Windows.
+- **Logs** rotate at 512 KB. The previous log is kept as `*.old.log`, so each computer holds at most about 1 MB of GuluGuluStream logs. A message identical to one written in the last minute is counted instead of written again.
+  - Mac: `~/Library/Logs/GuluGuluStream.log` and `GuluGuluStream.old.log`
+  - Windows: `%APPDATA%\GuluGuluStream\receiver.log` and `receiver.old.log`
+- **Settings** are a few bytes: Mac preferences under `com.gulugulustream.sender`, and `%APPDATA%\GuluGuluStream\receiver.ini` on Windows.
 - **Audio capture** on the Mac uses a private tap and capture device that exist only while streaming.
 
 ## How it works
@@ -128,7 +128,7 @@ The Mac stops serving a receiver that sends no valid keepalive for 4 seconds. Th
 
 ## Testing without a PC
 
-The scripts in `tools/` talk to the Mac app like a receiver would. They take the pairing code from the `AUDIOSTREAM_CODE` environment variable, or, when run on the Mac that is sending, from the app's settings. Nothing is played aloud.
+The scripts in `tools/` talk to the Mac app like a receiver would. They take the pairing code from the `GULUGULUSTREAM_CODE` environment variable, or, when run on the Mac that is sending, from the app's settings. Nothing is played aloud.
 
 - `python3 tools/test_receiver.py [host] [seconds] [out.wav]` pairs, records the Mac's audio, and prints packet and level stats.
 - `python3 tools/fake_pc_mic.py [host] [seconds]` pretends to be the PC's microphone and sends a 440 Hz tone whenever a Mac app records from PC Microphone.
@@ -139,7 +139,7 @@ The scripts in `tools/` talk to the Mac app like a receiver would. They take the
 ```
 mac/            Swift sources, Info.plist, build.sh, AppIcon.icns (drawn by icon/make-icon.swift)
 mac/driver/     PC Microphone driver: BlackHole source (GPL-3.0), build-driver.sh, install-driver.sh
-windows/        AudioStreamReceiver.cs, build.bat
+windows/        GuluGuluStreamReceiver.cs, build.bat
 tools/          test scripts (see above)
 dist/           build output (not in git)
 ```
