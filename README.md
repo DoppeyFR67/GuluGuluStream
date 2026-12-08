@@ -1,5 +1,7 @@
 # GuluGuluStream
 
+![GuluGuluStream](docs/banner.webp)
+
 Play your Mac's sound on your Windows PC's speakers over your home network, with about 50 to 70 ms of delay on a wired network. The PC's microphone also shows up on the Mac as **PC Microphone**.
 
 ## What you need
